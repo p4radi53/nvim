@@ -48,7 +48,6 @@ local parsers = {
 	"vim",
 	"python",
 	"rust",
-	"java",
 	"javascript",
 	"typescript",
 	"html",
@@ -65,9 +64,8 @@ local parsers = {
 	"hocon",
 }
 
-for _, parser in ipairs(parsers) do
-	require("nvim-treesitter").install(parser):wait(30000)
-end
+-- Async; no-op for parsers already installed
+require("nvim-treesitter").install(parsers)
 vim.treesitter.language.register("hocon", "hocon")
 
 -- mini.nvim modules
