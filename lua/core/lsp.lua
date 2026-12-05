@@ -13,3 +13,8 @@ for lang, servers in pairs(lsp_map) do
 		vim.lsp.enable(servers)
 	end
 end
+
+vim.diagnostic.config({
+	virtual_text = true,
+	severity_sort = true,
+})
