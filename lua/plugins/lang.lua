@@ -35,3 +35,34 @@ if Config.languages.markdown then
 	vim.pack.add({ { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" } })
 	require("render-markdown").setup()
 end
+
+-- Rust
+if Config.languages.rust then
+	vim.api.nvim_create_autocmd("FileType", {
+		group = vim.api.nvim_create_augroup("rust-run", { clear = true }),
+		pattern = "rust",
+		callback = function(ev)
+			vim.keymap.set("n", "<leader>tr", function()
+				-- cargo searches upward for Cargo.toml, so start from the file's dir
+				local file = vim.fn.expand("%:p")
+				local dir = vim.fn.fnamemodify(file, ":h")
+				local cmd = { "cargo", "run" }
+				-- If this file is a binary's entry point, run that binary (needed with src/bin/*)
+				local meta = vim.system({ "cargo", "metadata", "--no-deps", "--format-version", "1" }, { cwd = dir })
+					:wait()
+				if meta.code == 0 then
+					for _, pkg in ipairs(vim.json.decode(meta.stdout).packages) do
+						for _, target in ipairs(pkg.targets) do
+							if target.src_path == file and vim.tbl_contains(target.kind, "bin") then
+								vim.list_extend(cmd, { "--bin", target.name })
+							end
+						end
+					end
+				end
+				vim.cmd("botright " .. math.floor(vim.o.lines * 0.4) .. "split | enew")
+				vim.fn.jobstart(cmd, { term = true, cwd = dir })
+				vim.cmd("normal! G") -- follow output
+			end, { buffer = ev.buf, desc = "Cargo run" })
+		end,
+	})
+end
