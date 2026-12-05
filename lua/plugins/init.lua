@@ -1,3 +1,4 @@
+require("plugins.build")
 require("plugins.deps")
 require("plugins.themes")
 require("plugins.ui")

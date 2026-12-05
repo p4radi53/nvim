@@ -10,7 +10,7 @@ require("neo-tree").setup({
 })
 vim.keymap.set({ "n", "t" }, "<leader>e", "<Cmd>Neotree toggle<CR>", { desc = "Neotree" })
 
--- Telescope (telescope-fzf-native requires cmake; run `make` in its dir after install)
+-- Telescope (telescope-fzf-native is built by plugins/build.lua)
 vim.pack.add({
 	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
 	{ src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
